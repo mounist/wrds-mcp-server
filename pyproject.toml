@@ -1,0 +1,20 @@
+[project]
+name = "wrds-mcp-server"
+version = "0.1.0"
+description = "MCP server exposing WRDS financial data as tools"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "pandas>=2.0.0",
+]
+
+[project.optional-dependencies]
+wrds = ["wrds>=3.1.0"]
+dev = ["ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+wrds-mcp-server = "wrds_mcp_server.server:main"
